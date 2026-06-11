@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Raktdaan</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                        url('https://images.unsplash.com/photo-1615461065929-4f8ffed6ca40');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            display: flex; flex-direction: column; min-height: 100vh;
+        }
+        header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: linear-gradient(135deg, #e53935, #ff9933);
+    color: white;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 55px;
+    border-radius: 50%;
+}
+
+.logo h1 {
+    font-size: 26px;
+}
+
+.logo p {
+    font-size: 12px;
+} nav a { color: white; text-decoration: none; margin-left: 25px; font-weight: bold; }
+        .form-section { padding: 40px 20px; display: flex; justify-content: center; align-items: center; flex: 1; }
+        .register-card { background: rgba(255, 255, 255, 0.95); padding: 30px; border-radius: 15px; width: 100%; max-width: 600px; backdrop-filter: blur(5px); }
+        .register-card h2 { color: #e53935; text-align: center; margin-bottom: 20px; }
+        .input-row { display: flex; gap: 15px; margin-bottom: 15px; }
+        .input-group { flex: 1; display: flex; flex-direction: column; }
+        label { margin-bottom: 5px; font-weight: bold; font-size: 14px; }
+        input { padding: 10px; border: 1px solid #ccc; border-radius: 8px; }
+        .submit-btn { width: 100%; background: #e53935; color: white; border: none; padding: 15px; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        footer { background: #b71c1c; color: white; text-align: center; padding: 15px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <img src="logo.png">
+        <div>
+            <h1>Raktdaan</h1>
+            <p>Sabse bada daan</p>
+        </div>
+    </div>
+    <nav><a href="index.html">Home</a><a href="register.html">Donate</a><a href="search.php">Find Blood</a></nav>
+</header>
+
+<section class="form-section">
+    <div class="register-card">
+        <h2>Donor Registration</h2>
+        <form id="regForm" action="sub_registration.php" method="POST">
+            <div class="input-group" style="margin-bottom:15px;">
+                <label>Full Name</label>
+                <input type="text" name="fullname" id="name" required>
+            </div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label>DOB</label>
+                    <input type="date" name="dob" id="dob" onchange="calculateAge()" required>
+                </div>
+                <div class="input-group">
+                    <label>Age</label>
+                    <input type="number" name="age" id="age" readonly>
+                </div>
+            </div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" name="email" required>
+                </div>
+                <div class="input-group">
+                    <label>Mobile</label>
+                    <input type="tel" name="mobile" pattern="[0-9]{10}" required>
+                </div>
+            </div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label>Weight (kg)</label>
+                    <input type="number" name="weight" id="weight" required>
+                </div>
+                <div class="input-group">
+                    <label>Haemoglobin</label>
+                    <input type="number" step="0.1" name="hb" id="hb" required>
+                </div>
+            </div>
+            <div class="input-row">
+    <div class="input-group">
+        <label>Blood Group</label>
+        <select name="blood_group" required style="padding:10px; border:1px solid #ccc; border-radius:8px;">
+            <option value="">Select Blood Group</option>
+            <option>A+</option>
+            <option>A-</option>
+            <option>B+</option>
+            <option>B-</option>
+            <option>AB+</option>
+            <option>AB-</option>
+            <option>O+</option>
+            <option>O-</option>
+        </select>
+    </div>
+
+    <div class="input-group">
+        <label>City</label>
+        <input type="text" name="city" required>
+    </div>
+</div>
+            <div class="input-group">
+                <label>Last Donation Date</label>
+                <input type="date" name="last_donation" id="last_donation">
+            </div>
+            <button type="button" class="submit-btn" onclick="checkEligibility()">Submit Data</button>
+        </form>
+    </div>
+</section>
+
+<script>
+function calculateAge() {
+    let dob = new Date(document.getElementById('dob').value);
+    let age = new Date().getFullYear() - dob.getFullYear();
+    document.getElementById('age').value = age;
+}
+
+function checkEligibility() {
+    let age = parseInt(document.getElementById('age').value);
+    let weight = parseFloat(document.getElementById('weight').value);
+    let hb = parseFloat(document.getElementById('hb').value);
+    let lastD = document.getElementById('last_donation').value;
+    
+    let errors = [];
+    if (age < 18 || age > 65) errors.push("Age must be 18-65.");
+    if (weight < 45) errors.push("Weight must be min 45kg.");
+    if (hb < 12.5) errors.push("Hb must be min 12.5.");
+    
+    if (lastD) {
+        let diff = (new Date() - new Date(lastD)) / (1000 * 60 * 60 * 24);
+        if (diff < 90) errors.push("Gap must be 3 months.");
+    }
+
+    if (errors.length > 0) alert(errors.join("\n"));
+    else document.getElementById('regForm').submit();
+}
+</script>
+</body>
+</html>

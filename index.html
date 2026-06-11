@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raktdaan</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f9f9f9;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: linear-gradient(135deg, #e53935, #ff9933);
+    color: white;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 55px;
+    border-radius: 50%;
+}
+
+.logo h1 {
+    font-size: 26px;
+}
+
+.logo p {
+    font-size: 12px;
+}
+
+/* NAVBAR */
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #ffe0b2;
+}
+
+/* HERO */
+.hero {
+    height: 90vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                url('https://images.unsplash.com/photo-1615461065929-4f8ffed6ca40');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding-left: 50px;
+    color: white;
+}
+
+.hero-text {
+    max-width: 600px;
+}
+
+.hero h2 {
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.btn {
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    margin-right: 10px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: #e53935;
+    color: white;
+}
+
+.btn-secondary {
+    background: white;
+    color: #e53935;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+}
+
+/* STATS */
+.stats {
+    display: flex;
+    justify-content: space-around;
+    padding: 40px;
+    background: white;
+    text-align: center;
+}
+
+.stat-box h3 {
+    color: #e53935;
+    font-size: 30px;
+}
+
+/* FEATURES */
+.features {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.feature-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.feature-box {
+    background: white;
+    padding: 25px;
+    width: 260px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.feature-box:hover {
+    transform: translateY(-10px);
+}
+
+.feature-box h3 {
+    color: #e53935;
+}
+
+/* CTA */
+.cta {
+    background: linear-gradient(135deg, #e53935, #ff7043);
+    color: white;
+    text-align: center;
+    padding: 50px;
+}
+
+.cta h2 {
+    margin-bottom: 15px;
+}
+
+/* FOOTER */
+footer {
+    background: #b71c1c;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">
+        <img src="logo.png">
+        <div>
+            <h1>Raktdaan</h1>
+            <p>Sabse bada daan</p>
+        </div>
+    </div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="register.html">Donate</a>
+        <a href="search.php">Find Blood</a>
+        <a href="feedback.php">Ratings & Reviews</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-text">
+        <h2>Donate Blood, Save Lives</h2>
+        <p>Ek chhota sa kadam kisi ki poori zindagi badal sakta hai.</p>
+
+        <a href="register.html" class="btn btn-primary">Become Donor</a>
+        <a href="search.php" class="btn btn-secondary">Search Blood</a>
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+    <div class="stat-box">
+        <h3>500+</h3>
+        <p>Donors</p>
+    </div>
+    <div class="stat-box">
+        <h3>120+</h3>
+        <p>Lives Saved</p>
+    </div>
+    <div class="stat-box">
+        <h3>24/7</h3>
+        <p>Support</p>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+    <h2>Why Raktdaan?</h2>
+
+    <div class="feature-container">
+        <div class="feature-box">
+            <h3>🧍 Easy Registration</h3>
+            <p>Simple aur fast donor signup</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>🔍 Smart Search</h3>
+            <p>Nearby donors easily find karein</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>⚡ Quick Response</h3>
+            <p>Emergency me instant help</p>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <h2>Be a Hero Today ❤️</h2>
+    <p>Raktdaan karein aur kisi ki jaan bachayein</p>
+    <br>
+    <a href="register.html" class="btn btn-secondary">Donate Now</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Raktdaan | Made with ❤️ in India</p>
+</footer>
+
+</body>
+</html>
